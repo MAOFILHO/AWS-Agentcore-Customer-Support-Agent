@@ -112,7 +112,6 @@ A fully automated pipeline that converts a Strands-based prototype into a produc
 - **AgentCore Runtime** deploys the agent into a managed, auto-scaling ARM64 container
 - **Streamlit Frontend** gives customers a browser-based chat interface with Cognito authentication
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br>
 
 ### Results & Impact
@@ -205,7 +204,6 @@ Creates 4 `@tool` functions using the Strands framework:
 
 Automates the full Knowledge Base lifecycle: S3 Vectors index creation → Bedrock KB provisioning → S3 data source attachment → document ingestion job polling until COMPLETE.
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
 
 ### Step 2 — AgentCore Memory
@@ -218,7 +216,6 @@ Creates a `CustomerSupportMemory` resource with two strategies:
 
 Implements `CustomerSupportMemoryHooks(HookProvider)` that fires on every agent turn to retrieve context (MessageAddedEvent) and save interactions (AfterInvocationEvent). Seeded with fictional history, then polls until long-term memory extraction completes — demonstrating recall of "prefers Linux, uses ThinkPad" without the customer mentioning it again.
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
 
 ### Step 3 — AgentCore Gateway & MCP
@@ -227,7 +224,6 @@ Implements `CustomerSupportMemoryHooks(HookProvider)` that fires on every agent 
 
 Deploys a `customersupport-gw` endpoint with a `customJWTAuthorizer` backed by Cognito. Registers a Lambda-based warranty checker (reads DynamoDB) as an MCP tool schema. Demonstrates calling the warranty tool via MCPClient with the gateway URL — zero direct Lambda invocations from the agent code.
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
 
 ### Step 4 — AgentCore Runtime Deployment
@@ -238,21 +234,18 @@ The starter toolkit automates the full build-and-deploy pipeline in two commands
 
 ![Starter toolkit configure step — agent code to Dockerfile](images/configure.png)
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
 
 **`Launch`** — pushes the Dockerfile to CodeBuild, builds an ARM64 container image, pushes it to ECR, and deploys it to a managed AgentCore Runtime endpoint:
 
 ![Starter toolkit launch step — Dockerfile through CodeBuild and ECR to Runtime](images/launch.png)
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
 
 **`Invoke`** — sends requests through the Runtime endpoint with a bearer token, routing through the full container stack:
 
 ![Invoke flow — agent code through Docker container to ECR repository](images/invoke.png)
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
 
 **`Runtime`** — sends requests through the Runtime endpoint with a bearer token, routing through the full container stack:
@@ -269,7 +262,6 @@ Uses the `bedrock-agentcore-starter-toolkit` `Runtime` class to:
 
 Total cold-build time: ~15 minutes for the first deployment; subsequent redeploys reuse the ECR layer cache.
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
 
 ### Step 5 — Observability
@@ -279,18 +271,15 @@ Configures OpenTelemetry via `aws-opentelemetry-distro` (ADOT), creates CloudWat
 **Agents view** — real-time metrics for sessions, traces, error rate, and P95 latency:
 
 ![CloudWatch GenAI Observability — Agents view showing sessions, traces, and latency](images/observability_agents.png)
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
 **Sessions view** — per-session breakdown with trace count and latency per conversation:
 
 ![CloudWatch GenAI Observability — Sessions view](images/sessions_lab5_observability.png)
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
 **Traces view** — end-to-end span detail for every agent invocation, tool call, and LLM round-trip:
 
 ![CloudWatch GenAI Observability — Trace detail](images/traces_lab4_observability.png)
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
 
 ### Step 6 — Streamlit Frontend
@@ -418,7 +407,10 @@ This installs both requirement files in one command:
 
 ```bash
 aws sts get-caller-identity
+export AWS_DEFAULT_REGION=us-east-1 AWS_REGION=us-east-1
 ```
+
+> Set the region in every terminal you run the project from. If your AWS CLI default region is not `us-east-1`, some resources deploy to that default region and steps 1, 3 and 4 fail.
 
 
 
@@ -442,9 +434,8 @@ Other useful commands:
 ```bash
 make test      # Unit tests — no AWS credentials required
 ```
-<img width="1135" height="389" alt="Screenshot 2026-06-17 at 10 32 16 AM" src="https://github.com/user-attachments/assets/496e8cbb-50e4-43e9-bcec-817492d33fbd" />
+![make test: 12 unit tests pass](docs/screenshots/01-make-test.png)
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
 
 ### Option B — CLI directly
@@ -480,31 +471,23 @@ python main.py --step 3 4          # Run Steps 3 and 4 in sequence
 python main.py --step all --skip-prereq  # Skip CloudFormation, run steps only
 ```
 
-<img width="1106" height="717" alt="Screenshot 2026-06-17 at 2 39 31 PM" src="https://github.com/user-attachments/assets/dba62587-6593-4ce3-9427-18338cc1e2f2" />
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
+![Prerequisites: CloudFormation infrastructure deploy](docs/screenshots/02-prereq.png)
 <br><br>
-<img width="1116" height="711" alt="Screenshot 2026-06-17 at 2 39 54 PM" src="https://github.com/user-attachments/assets/0da0107d-e7de-48e9-963c-1e85371e54d8" />
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
+![Step 1: Knowledge Base sync and prototype agent](docs/screenshots/03-step1-prototype.png)
 <br><br>
-<img width="1125" height="713" alt="Screenshot 2026-06-17 at 2 40 57 PM" src="https://github.com/user-attachments/assets/c652f88b-f88c-46e7-8b1f-3725e4436927" />
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
+![Step 1: prototype agent answers sample queries](docs/screenshots/04-step1-queries.png)
 <br><br>
-<img width="1133" height="713" alt="Screenshot 2026-06-17 at 2 41 31 PM" src="https://github.com/user-attachments/assets/ea5e233f-c878-4065-9953-b4ef0670b28c" />
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
+![Step 2: AgentCore Memory recall](docs/screenshots/05-step2-memory.png)
 <br><br>
-<img width="1130" height="710" alt="Screenshot 2026-06-17 at 2 41 54 PM" src="https://github.com/user-attachments/assets/d659cdf0-5639-4756-a9fd-2b9de4bdd952" />
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
+![Step 3: Gateway and Identity with MCP tools](docs/screenshots/06-step3-gateway.png)
 <br><br>
-<img width="1128" height="711" alt="Screenshot 2026-06-17 at 2 42 21 PM" src="https://github.com/user-attachments/assets/853f43e0-e623-495b-a647-9e699bc51d94" />
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
+![Step 4: Runtime deploy through CodeBuild](docs/screenshots/07-step4-runtime-deploy.png)
 <br><br>
-<img width="1131" height="716" alt="Screenshot 2026-06-17 at 2 43 53 PM" src="https://github.com/user-attachments/assets/815d70ae-33b1-462b-8ce8-2871da941568" />
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
+![Step 4: test invocations against the live Runtime](docs/screenshots/08-step4-runtime-invoke.png)
 <br><br>
-<img width="1132" height="712" alt="Screenshot 2026-06-17 at 2 44 17 PM" src="https://github.com/user-attachments/assets/1fad0a34-a956-4cae-9d49-01b98847d972" />
+![Step 5: Observability](docs/screenshots/09-step5-observability.png)
 
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
 
 
@@ -514,16 +497,16 @@ python main.py --step all --skip-prereq  # Skip CloudFormation, run steps only
 # Preview what will be deleted (nothing is removed)
 python main.py --cleanup --dry-run
 ```
-<img width="980" height="448" alt="Screenshot 2026-06-16 at 12 40 54 AM" src="https://github.com/user-attachments/assets/bef9a720-6185-4f21-ae3d-387f323de103" />
+![Cleanup dry run](docs/screenshots/18-cleanup-dry-run.png)
 
 
 ### Delete everything
 ```bash
 python main.py --cleanup
 ```
-<img width="977" height="640" alt="Screenshot 2026-06-16 at 12 46 00 AM" src="https://github.com/user-attachments/assets/96278cbd-a20d-4a44-9707-732f91c16b9e" />
+![Cleanup: deleting resources](docs/screenshots/19-cleanup-1.png)
 
-<img width="985" height="643" alt="Screenshot 2026-06-16 at 12 46 15 AM" src="https://github.com/user-attachments/assets/0ca7dd8a-05b6-43c6-ae0b-866f91a437e5" />
+![Cleanup: complete](docs/screenshots/20-cleanup-2.png)
 
 
 
@@ -546,7 +529,7 @@ This checks 15 resource types and prints a pass/fail report. If any items show �
 
 When all 15 checks show ✅, the account is fully clean.
 
-<img width="1038" height="645" alt="Screenshot 2026-06-16 at 12 51 49 AM" src="https://github.com/user-attachments/assets/fe465ee2-013d-4c01-83c5-eb527a488621" />
+![Verify cleanup: all checks pass](docs/screenshots/21-verify-cleanup.png)
 
 
 
@@ -617,7 +600,7 @@ pytest tests/smoke_test.py -v
 
 The smoke suite runs **24 tests across 7 layers** of the stack:
 
-<img width="1134" height="574" alt="Screenshot 2026-06-16 at 7 34 23 PM" src="https://github.com/user-attachments/assets/be1d51a6-5b98-4dc5-bebb-ddd5859567f2" />
+![Smoke tests: 24 tests pass](docs/screenshots/17-smoke-tests.png)
 
 
 | Test class | What it checks |
@@ -634,12 +617,14 @@ The smoke suite runs **24 tests across 7 layers** of the stack:
 
 ## AWS Region
 
-All resources deploy to **`us-east-1`**. Override with:
+All resources deploy to **`us-east-1`**. Export it before every run, including cleanup:
 
 ```bash
-export AWS_DEFAULT_REGION=us-west-2
+export AWS_DEFAULT_REGION=us-east-1 AWS_REGION=us-east-1
 python main.py --step all
 ```
+
+Without the export, part of the code uses your AWS CLI default region and part falls back to `us-east-1`, so a different default splits resources across two regions.
 
 
 
@@ -705,36 +690,23 @@ agent_entrypoint.py → Strands Agent (Nova Pro)
                                       └── web_search() → DuckDuckGo
 ```
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
 <br><br>
 
 ## Customer Support Agent Web Application (screenshots)
 
-<img width="1342" height="713" alt="Screenshot 2026-06-16 at 8 41 40 PM" src="https://github.com/user-attachments/assets/8ffa4593-2a1d-4231-8175-224061a1ff65" />
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
+![Web app: login](docs/screenshots/10-web-login.png)
 <br><br>
-<img width="1431" height="662" alt="Screenshot 2026-06-16 at 9 33 27 PM" src="https://github.com/user-attachments/assets/18e8a30c-9c6c-4b71-96dc-d6a44d11d780" />
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
+![Web app: chat welcome](docs/screenshots/11-web-chat-welcome.png)
 <br><br>
-<img width="1426" height="746" alt="Screenshot 2026-06-16 at 8 39 40 PM" src="https://github.com/user-attachments/assets/7f7783f6-ee5b-477e-be6e-715631ed445b" />
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
+![Web app: warranty check](docs/screenshots/12-web-chat-warranty.png)
 <br><br>
-<img width="1434" height="733" alt="Screenshot 2026-06-16 at 8 39 58 PM" src="https://github.com/user-attachments/assets/877ce2de-aaf8-4a6c-bab2-359b756b2b04" />
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
+![Web app: troubleshooting answer](docs/screenshots/13-web-chat-troubleshooting.png)
 <br><br>
-<img width="1405" height="734" alt="Screenshot 2026-06-16 at 8 46 04 PM" src="https://github.com/user-attachments/assets/9186284a-21d7-4ad8-8534-a72a5dc1a7e8" />
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
+![Web app: return policy answer](docs/screenshots/14-web-chat-return-policy.png)
 <br><br>
-<img width="1399" height="730" alt="Screenshot 2026-06-16 at 8 47 26 PM" src="https://github.com/user-attachments/assets/3e160388-a022-4962-b64d-0cf44c47eb81" />
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
+![Web app: profile page](docs/screenshots/15-web-profile.png)
 <br><br>
-<img width="1407" height="725" alt="Screenshot 2026-06-16 at 8 48 44 PM" src="https://github.com/user-attachments/assets/6e9dc448-bbc0-4b86-a79f-7832d0231627" />
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1406" height="737" alt="Screenshot 2026-06-16 at 8 49 38 PM" src="https://github.com/user-attachments/assets/538d7114-c14a-4860-9910-6fd3558e6abb" />
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1419" height="735" alt="Screenshot 2026-06-16 at 8 50 58 PM" src="https://github.com/user-attachments/assets/16189012-1bff-4599-a9e2-848b1af18e34" />
+![Web app: settings page](docs/screenshots/16-web-settings.png)
 
 
 ## Author
