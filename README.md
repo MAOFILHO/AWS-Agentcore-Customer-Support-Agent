@@ -407,7 +407,10 @@ This installs both requirement files in one command:
 
 ```bash
 aws sts get-caller-identity
+export AWS_DEFAULT_REGION=us-east-1 AWS_REGION=us-east-1
 ```
+
+> Set the region in every terminal you run the project from. If your AWS CLI default region is not `us-east-1`, some resources deploy to that default region and steps 1, 3 and 4 fail.
 
 
 
@@ -614,12 +617,14 @@ The smoke suite runs **24 tests across 7 layers** of the stack:
 
 ## AWS Region
 
-All resources deploy to **`us-east-1`**. Override with:
+All resources deploy to **`us-east-1`**. Export it before every run, including cleanup:
 
 ```bash
-export AWS_DEFAULT_REGION=us-west-2
+export AWS_DEFAULT_REGION=us-east-1 AWS_REGION=us-east-1
 python main.py --step all
 ```
+
+Without the export, part of the code uses your AWS CLI default region and part falls back to `us-east-1`, so a different default splits resources across two regions.
 
 
 
